@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071a3d">
+  <title>Yeep | Gaming</title>
+  <style>
+    :root {
+      --bg: #06132d;
+      --panel: #0d2450;
+      --panel2: #102e63;
+      --blue: #2587ff;
+      --cyan: #66d9ff;
+      --text: #f4f8ff;
+      --muted: #b5c8e8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 85% 8%, rgba(37,135,255,.24), transparent 28rem),
+        radial-gradient(circle at 8% 35%, rgba(102,217,255,.12), transparent 24rem),
+        var(--bg);
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, 90%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 5;
+      background: rgba(6,19,45,.86); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    nav { min-height: 70px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { font-size: 1.45rem; font-weight: 900; letter-spacing: .04em; }
+    .brand span { color: var(--cyan); }
+    .navlinks { display:flex; gap:22px; color:var(--muted); font-size:.95rem; }
+    .navlinks a:hover { color:white; }
+    .hero { padding: 92px 0 76px; display:grid; grid-template-columns: 1.2fr .8fr; gap:36px; align-items:center; }
+    .eyebrow { color:var(--cyan); text-transform:uppercase; letter-spacing:.18em; font-weight:800; font-size:.78rem; }
+    h1 { font-size:clamp(3.3rem, 9vw, 6.6rem); line-height:.92; margin:14px 0 20px; letter-spacing:-.07em; }
+    h1 span { color:var(--cyan); text-shadow:0 0 35px rgba(102,217,255,.28); }
+    .intro { max-width:570px; color:var(--muted); font-size:1.12rem; line-height:1.7; }
+    .actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:28px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:13px 20px; border-radius:13px; font-weight:800; background:linear-gradient(135deg,var(--blue),#1764d5); box-shadow:0 10px 30px rgba(37,135,255,.25); }
+    .btn.secondary { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.17); box-shadow:none; }
+    .hero-card {
+      min-height:330px; border:1px solid rgba(255,255,255,.16); border-radius:28px;
+      background:linear-gradient(145deg,rgba(37,135,255,.25),rgba(13,36,80,.9));
+      display:grid; place-items:center; overflow:hidden; position:relative;
+      box-shadow:0 25px 80px rgba(0,0,0,.28);
+    }
+    .orb { width:210px; height:210px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#b8f1ff,#2587ff 48%,#123b8a 75%); box-shadow:0 0 75px rgba(37,135,255,.55); display:grid; place-items:center; font-size:5rem; font-weight:1000; color:#06132d; transform:rotate(-9deg); }
+    .hero-card:before,.hero-card:after { content:""; position:absolute; border:1px solid rgba(255,255,255,.14); border-radius:50%; width:290px;height:290px; }
+    .hero-card:after { width:360px;height:360px; }
+    section { padding:48px 0; }
+    .section-title { font-size:clamp(1.8rem,4vw,2.6rem); margin:0 0 10px; }
+    .section-copy { color:var(--muted); margin:0 0 25px; line-height:1.6; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card { padding:24px; background:linear-gradient(160deg,var(--panel2),var(--panel)); border:1px solid rgba(255,255,255,.1); border-radius:20px; }
+    .card .icon { font-size:2rem; }
+    .card h3 { margin:14px 0 8px; }
+    .card p { color:var(--muted); line-height:1.6; margin:0; }
+    .callout { padding:30px; border-radius:24px; background:linear-gradient(110deg,rgba(37,135,255,.24),rgba(13,36,80,.9)); border:1px solid rgba(102,217,255,.22); display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    footer { padding:30px 0 45px; color:var(--muted); border-top:1px solid rgba(255,255,255,.1); margin-top:35px; }
+    @media (max-width:760px) {
+      .hero { grid-template-columns:1fr; padding:65px 0 45px; }
+      .hero-card { min-height:250px; }
+      .orb { width:160px;height:160px;font-size:4rem; }
+      .cards { grid-template-columns:1fr; }
+      .navlinks { gap:12px; font-size:.83rem; }
+      .callout { align-items:flex-start; flex-direction:column; }
+    }
+    @media (max-width:420px) { .navlinks a:nth-child(2) { display:none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#top">Y<span>EEP</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a>
+        <a href="#games">Games</a>
+        <a href="#videos">Videos</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">Gaming • Videos • Good times</div>
+        <h1>WELCOME TO<br><span>YEEP.</span></h1>
+        <p class="intro">Your spot for gaming videos, fun moments, and the latest Yeep content. Jump in and check out the channel.</p>
+        <div class="actions">
+          <a class="btn" href="https://www.youtube.com/@Spideryeepy" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+          <a class="btn secondary" href="#games">Explore the site</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Blue Yeep logo-style graphic">
+        <div class="orb">Y</div>
+      </div>
+    </div>
+
+    <section class="wrap" id="about">
+      <div class="eyebrow">The creator</div>
+      <h2 class="section-title">What's up, I'm Yeep.</h2>
+      <p class="section-copy">Welcome to my gaming corner. Check back for new videos, game highlights, and updates.</p>
+    </section>
+
+    <section class="wrap" id="games">
+      <div class="eyebrow">The lineup</div>
+      <h2 class="section-title">Games & content</h2>
+      <p class="section-copy">A few sections to make this your own. You can change these cards whenever you want.</p>
+      <div class="cards">
+        <article class="card"><div class="icon">🎮</div><h3>Gaming videos</h3><p>Gameplay, funny moments, and highlights from the games I'm playing.</p></article>
+        <article class="card"><div class="icon">🕹️</div><h3>VR adventures</h3><p>VR sessions, challenges, and clips worth sharing.</p></article>
+        <article class="card"><div class="icon">✨</div><h3>Updates</h3><p>New uploads, channel news, and future projects.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="videos">
+      <div class="callout">
+        <div>
+          <div class="eyebrow">Don't miss a upload</div>
+          <h2 class="section-title">Catch the latest videos.</h2>
+          <p class="section-copy" style="margin:0">Head over to the Yeep YouTube channel.</p>
+        </div>
+        <a class="btn" href="https://www.youtube.com/@Spideryeepy" target="_blank" rel="noopener">Visit channel ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© <span id="year"></span> Yeep. Made for gaming.</div></footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
